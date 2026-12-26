@@ -9,6 +9,11 @@
 #include "php_arraydebug.h"
 #include "arraydebug_arginfo.h"
 
+#if PHP_VERSION_ID >= 80600
+# ifndef ZEND_PARSE_PARAMS_THROW
+#  define ZEND_PARSE_PARAMS_THROW 0
+# endif
+#endif
 
 /* {{{ */
 PHP_FUNCTION(array_debuginfo) {
@@ -112,7 +117,7 @@ PHP_FUNCTION(array_load_factor) {
 
 	RETVAL_DOUBLE(((double)zend_array_count(ht)) / ((double) zend_array_count(Z_ARRVAL(distribution))));
 
-	zval_dtor(&distribution);
+	zval_ptr_dtor_nogc(&distribution);
 }
 
 /* {{{ PHP_RINIT_FUNCTION */
